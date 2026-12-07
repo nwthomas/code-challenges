@@ -1,8 +1,14 @@
-/**
- * @vitest-environment jsdom
- */
+import { describe, test, expect } from "bun:test";
+import { JSDOM } from "jsdom";
 
-import { describe, test, expect } from "vitest";
+// Bun has no test-environment system, so set up a jsdom DOM manually.
+const { window } = new JSDOM();
+globalThis.document = window.document;
+globalThis.Element = window.Element;
+globalThis.Node = window.Node;
+globalThis.HTMLElement = window.HTMLElement;
+globalThis.getComputedStyle = window.getComputedStyle;
+globalThis.DOMParser = window.DOMParser;
 
 import { getElementsByStyle } from "./getElementsByStyle.ts";
 

@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "bun:test";
 
 import curry from "./curry.ts";
 
@@ -16,7 +16,8 @@ describe("curry", () => {
 
         expect(add).not.toHaveBeenCalled();
         expect(partial(3)).toBe(6);
-        expect(add).toHaveBeenCalledExactlyOnceWith(1, 2, 3);
+        expect(add).toHaveBeenCalledTimes(1);
+        expect(add).toHaveBeenCalledWith(1, 2, 3);
     });
 
     test("handles a function with one parameter", () => {
@@ -41,7 +42,8 @@ describe("curry", () => {
 
         expect(add).not.toHaveBeenCalled();
         expect(partial(3)).toBe(5);
-        expect(add).toHaveBeenCalledExactlyOnceWith(2, 3);
+        expect(add).toHaveBeenCalledTimes(1);
+        expect(add).toHaveBeenCalledWith(2, 3);
     });
 
     test("counts an explicitly passed undefined as an argument", () => {
@@ -66,7 +68,8 @@ describe("curry", () => {
         const curried = curry(original);
 
         expect(curried(1, 99)(2, 98)(3, 97)).toBe(6);
-        expect(original).toHaveBeenCalledExactlyOnceWith(1, 2, 3);
+        expect(original).toHaveBeenCalledTimes(1);
+        expect(original).toHaveBeenCalledWith(1, 2, 3);
     });
 
     test("allows partial functions to be reused without sharing later arguments", () => {
