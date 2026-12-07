@@ -18,7 +18,7 @@ This repository is a collection of completed code challenges from a variety of p
 ## Built With
 
 - Aside from a few one-off solutions, the code challenges in this repository use [Golang](https://go.dev), [TypeScript](https://www.typescriptlang.org/), and [Python](https://www.python.org/)
-- The TypeScript tests use [Vitest](https://vitest.dev/) for unit testing, while Python uses [pytest](https://docs.pytest.org/en/stable/index.html). Go tests are written using the standard library [testing](https://pkg.go.dev/testing) package.
+- The TypeScript tests use Bun's built-in [test runner](https://bun.sh/docs/cli/test), while Python uses [pytest](https://docs.pytest.org/en/stable/index.html). Go tests are written using the standard library [testing](https://pkg.go.dev/testing) package.
 
 ## Getting Started
 
