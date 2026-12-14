@@ -36,15 +36,17 @@ class Interval {
 const getMinimumMeetingRoomsCount = (intervals: Interval[]) => {
     intervals = intervals.sort((a, b) => a.start - b.start);
     const minHeap: number[] = [];
+    let meetingRoomsCount = 0;
 
     for (const interval of intervals) {
         if (minHeap.length > 0 && minHeap[0] <= interval.start) {
             heapPop(minHeap);
         }
         heapPush(minHeap, interval.end);
+        meetingRoomsCount = Math.max(meetingRoomsCount, minHeap.length);
     }
 
-    return minHeap.length;
+    return meetingRoomsCount;
 };
 
 export { getMinimumMeetingRoomsCount, Interval };

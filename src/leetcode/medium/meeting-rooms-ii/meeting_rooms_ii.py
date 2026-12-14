@@ -21,8 +21,8 @@ Constraints:
 0 <= intervals[i].start < intervals[i].end <= 1,000,000
 """
 
-from typing import List
 from heapq import heappop, heappush
+from typing import List
 
 
 class Interval(object):
@@ -33,11 +33,14 @@ class Interval(object):
 
 def minMeetingRooms(intervals: List[Interval]) -> int:
     intervals = sorted(intervals, key=lambda x: x.start)
-    min_heap = []
+    heap = []
+    meeting_rooms_count = 0
 
     for interval in intervals:
-        if len(min_heap) > 0 and min_heap[0] <= interval.start:
-            heappop(min_heap)
-        heappush(min_heap, interval.end)
+        while heap and heap[0] <= interval.start:
+            heappop(heap)
 
-    return len(min_heap)
+        heappush(heap, interval.end)
+        meeting_rooms_count = max(meeting_rooms_count, len(heap))
+
+    return meeting_rooms_count

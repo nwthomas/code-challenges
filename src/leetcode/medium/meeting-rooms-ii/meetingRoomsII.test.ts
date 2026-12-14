@@ -56,4 +56,18 @@ describe("getMinimumMeetingRoomsCount", () => {
         );
         expect(result).toEqual(3);
     });
+
+    it("handles rising/falling concurrency that does not end at end of day", () => {
+        const result = getMinimumMeetingRoomsCount(
+            createIntervalList([
+                [1, 5],
+                [5, 10],
+                [10, 15],
+                [15, 20],
+                [1, 20],
+                [2, 6],
+            ]),
+        );
+        expect(result).toBe(3);
+    });
 });
