@@ -1,4 +1,4 @@
-import { describe, test, expect } from "vitest";
+import { describe, test, expect } from "bun:test";
 
 import SparseArray from "./sparseArray.ts";
 
@@ -17,17 +17,20 @@ describe("SparseArray", () => {
         test("returns an empty object if the first argument is not an array", () => {
             // @ts-expect-error Exercise legacy runtime behavior with an input outside the typed API.
             const result = new SparseArray("test", 0);
+            // @ts-expect-error Exercise legacy runtime behavior with an input outside the typed API.
             expect(result).toEqual({});
         });
 
         test("returns an empty object if the second argument is not a number", () => {
             // @ts-expect-error Exercise legacy runtime behavior with an input outside the typed API.
             const result = new SparseArray([], "test");
+            // @ts-expect-error Exercise legacy runtime behavior with an input outside the typed API.
             expect(result).toEqual({});
         });
 
         test("returns an empty object if the size argument is less than the array length", () => {
             const result = new SparseArray(utils.smallNumberArray, 0);
+            // @ts-expect-error Exercise legacy runtime behavior with an input outside the typed API.
             expect(result).toEqual({});
         });
 
